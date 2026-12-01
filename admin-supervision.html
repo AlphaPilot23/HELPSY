@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supervisión · Helpsy</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="dashboard-admin.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M16 5.2a3.2 3.2 0 0 1 0 5.6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M4 15v4h16v-4"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M6 20v-7M12 20V5M18 20v-10"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="4" rx="1.5"/><rect x="4" y="13" width="7" height="4" rx="1.5"/><rect x="13" y="10" width="7" height="10" rx="1.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="side">
+      <div class="logo">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.3 7.5 10 4.4-1.7 7.5-5.4 7.5-10v-6z" fill="#4f7cff"/><path d="M12 8v6M9 11h6" stroke="#fff" stroke-width="2" fill="none"/></svg>
+        Helpsy
+      </div>
+      <nav class="menu" aria-label="Menú principal">
+        <a href="admin-usuarios.html"><svg class="ic"><use href="#i-users"/></svg>Usuarios</a>
+        <a href="admin-carga-datos.html"><svg class="ic"><use href="#i-upload"/></svg>Carga de datos</a>
+        <a href="admin-indicadores.html"><svg class="ic"><use href="#i-bars"/></svg>Indicadores</a>
+        <a href="admin-reportes.html"><svg class="ic"><use href="#i-file"/></svg>Reportes</a>
+        <a href="admin-seguimiento.html"><svg class="ic"><use href="#i-list"/></svg>Seguimiento</a>
+        <a href="dashboard-admin.html"><svg class="ic"><use href="#i-grid"/></svg>Dashboard</a>
+        <a href="admin-supervision.html" class="active" aria-current="page"><svg class="ic"><use href="#i-eye"/></svg>Supervisión</a>
+        <a href="admin-perfil.html"><svg class="ic"><use href="#i-user"/></svg>Mi perfil</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <h1>Supervisión</h1>
+        <div class="user">
+          <div class="bell-wrap">
+            <button class="bell" id="btnBell" aria-label="Notificaciones" aria-expanded="false">
+              <svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span>
+            </button>
+            <div class="pop" id="popNotif" hidden>Sin notificaciones por ahora.</div>
+          </div>
+          <div class="who"><strong id="uNombre">Carlos Ruiz</strong><span id="uDatos">C.C. 10203040 · Administrador</span></div>
+          <span class="avatar"><svg class="ic"><use href="#i-user"/></svg></span>
+          <button class="btn-out" id="btnSalir">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card__head">
+          <div>
+            <h2>Actividad del sistema</h2>
+            <p>Revise la actividad reciente de los usuarios y atienda las alertas pendientes.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input type="search" id="buscarActividad" placeholder="Buscar por usuario o actividad" aria-label="Buscar actividad">
+          </div>
+          <select id="filtroEstadoSup" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option>Revisada</option>
+            <option>Pendiente</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tabla">
+            <thead>
+              <tr><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Actividad</th><th>Estado</th><th>Acción</th></tr>
+            </thead>
+            <tbody id="supervisionBody">
+              <tr>
+                <td>30/11/2026</td>
+                <td>Laura Mejía</td>
+                <td>Especialista</td>
+                <td>Registró una nueva sesión de seguimiento</td>
+                <td><span class="badge on">Revisada</span></td>
+                <td><button class="btn-line btn-sm">Ver detalle</button></td>
+              </tr>
+              <tr>
+                <td>29/11/2026</td>
+                <td>Camila Torres</td>
+                <td>Paciente</td>
+                <td>Completó el cuestionario semanal</td>
+                <td><span class="badge on">Revisada</span></td>
+                <td><button class="btn-line btn-sm">Ver detalle</button></td>
+              </tr>
+              <tr>
+                <td>28/11/2026</td>
+                <td>Andrés Pardo</td>
+                <td>Paciente</td>
+                <td>Más de 15 días sin ingresar al sistema</td>
+                <td><span class="badge off">Pendiente</span></td>
+                <td><button class="btn-line btn-sm">Ver detalle</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard-admin.js"></script>
+</body>
+</html>
